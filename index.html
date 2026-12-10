@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>Nexus Games — Play GTA Series Directly in Your Browser</title>
+  <link rel="icon" type="image/jpeg" href="assets/branding/nexus-logo.jpg">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./">
+        <img src="assets/branding/nexus-logo.jpg" alt="Nexus Games">
+        <span class="brand-name">NEXUS GAMES</span>
+        <span class="beta-pill">GAMING HUB</span>
+      </a>
+      <div class="nav-actions">
+        <button type="button" class="btn-intro-replay" id="nx-replay-intro" title="Replay Intro">🎬 Intro</button>
+        <a class="btn-community" href="https://github.com/NexusPrime1112/nexus-games" target="_blank" rel="noopener noreferrer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+          </svg>
+          <span>Nexus Hub</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="hero-tag">CLOUD &amp; WEBGPU BROWSER GAMING</span>
+      <h1>Choose Your GTA World</h1>
+      <p>Play full Grand Theft Auto titles directly in your browser — no downloads, no installs, instant browser saves.</p>
+      <div class="hero-actions">
+        <a class="btn-community btn-community-hero" href="play/launcher.html?game=gta5-v2">
+          <span>🚀 Launch GTA V (V2 WebGPU)</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <div class="card-media">
+          <img src="assets/img/gta5.jpg" alt="Grand Theft Auto V">
+          <span class="card-badge hot">MOST POPULAR</span>
+        </div>
+        <div class="card-body">
+          <h2 class="card-title">Grand Theft Auto V</h2>
+          <p class="card-desc">Los Santos &amp; Blaine County in WebGPU. Story mode, Sandbox, 2-Player Multiplayer Beta &amp; controller support.</p>
+          <button type="button" class="play-btn" id="open-gta5-modal">▶ PLAY GTA V</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-media">
+          <img src="assets/img/gta4.svg" alt="Grand Theft Auto IV">
+          <span class="card-badge">WEBGPU</span>
+        </div>
+        <div class="card-body">
+          <h2 class="card-title">Grand Theft Auto IV</h2>
+          <p class="card-desc">Experience Liberty City as Niko Bellic powered by next-gen WebGPU shaders in your tab.</p>
+          <a class="play-btn" href="play/launcher.html?game=gta4">▶ PLAY GTA IV</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-media">
+          <img src="assets/img/gtasa.jpg" alt="Grand Theft Auto: San Andreas">
+          <span class="card-badge new">NEW · PS2 WEB</span>
+        </div>
+        <div class="card-body">
+          <h2 class="card-title">GTA: San Andreas</h2>
+          <p class="card-desc">Return to Grove Street in San Andreas. Instant sector streaming with full controller &amp; save support.</p>
+          <a class="play-btn" href="play/launcher.html?game=gtasa">▶ PLAY GTA: SAN ANDREAS</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-media">
+          <img src="assets/img/gtavc.svg" alt="Grand Theft Auto: Vice City">
+          <span class="card-badge">CLASSIC</span>
+        </div>
+        <div class="card-body">
+          <h2 class="card-title">GTA: Vice City</h2>
+          <p class="card-desc">Neon 1980s Vice City with full radio, keyboard/mouse controls &amp; browser saves.</p>
+          <a class="play-btn" href="play/launcher.html?game=gtavc">▶ PLAY GTA: VICE CITY</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-media">
+          <img src="assets/img/gta3.svg" alt="Grand Theft Auto III">
+          <span class="card-badge">CLASSIC</span>
+        </div>
+        <div class="card-body">
+          <h2 class="card-title">Grand Theft Auto III</h2>
+          <p class="card-desc">The 3D Liberty City classic running smoothly in WebAssembly with persistent saves.</p>
+          <a class="play-btn" href="play/launcher.html?game=gta3">▶ PLAY GTA III</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-media">
+          <img src="assets/img/gta6.jpg" alt="Grand Theft Auto VI">
+          <span class="card-badge soon">COMING SOON</span>
+        </div>
+        <div class="card-body">
+          <h2 class="card-title">Grand Theft Auto VI</h2>
+          <p class="card-desc">Return to Vice City &amp; Leonida. Stay tuned to Nexus Games for future updates and announcements.</p>
+          <span class="play-btn soon" aria-disabled="true">⏳ COMING SOON</span>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Nexus Games Web Gaming Portal · Best played in Chrome, Edge, Brave or Opera</span> · <a href="https://github.com/NexusPrime1112/nexus-games" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+  </footer>
+
+  <div class="modal-backdrop" id="gta5-modal" role="dialog" aria-modal="true" aria-labelledby="gta5-modal-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="gta5-modal-title">Choose GTA V Version</h3>
+        <button type="button" class="modal-close" id="close-gta5-modal" aria-label="Close">×</button>
+      </div>
+      <p class="modal-sub">Select which Nexus Games GTA V build fits your device best:</p>
+      <div class="ver-list">
+        <a class="ver-btn primary" href="play/launcher.html?game=gta5-v2">
+          <div class="ver-title"><span>🚀 GTA V — Version 2</span><span class="ver-tag">RECOMMENDED</span></div>
+          <div class="ver-desc">Next-gen WebGPU graphics, faster CDN streaming, Story &amp; Sandbox saves, 2-Player Beta, portable save export.</div>
+        </a>
+        <a class="ver-btn" href="play/launcher.html?game=gta5-v1">
+          <div class="ver-title"><span>⚡ GTA V — Classic Version 1</span></div>
+          <div class="ver-desc">Standard WebGL build for older laptops, Intel HD Graphics, or lower-spec devices.</div>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="nx-intro-overlay" id="nx-intro-overlay" aria-hidden="true">
+    <div class="nx-intro-logo-wrap">
+      <div class="nx-intro-ring"></div>
+      <img src="assets/branding/nexus-logo.jpg" alt="Nexus Games" class="nx-intro-logo">
+    </div>
+    <div class="nx-intro-kicker">CLOUD &amp; WEBGPU · NEXT-GEN PORTAL</div>
+    <div class="nx-intro-title">WELCOME TO NEXUS GAMES</div>
+    <div class="nx-intro-sub">One portal. Five complete Grand Theft Auto worlds — instant in your browser.</div>
+  </div>
+  <button type="button" class="nx-intro-skip" id="nx-intro-skip">Skip Intro ✕</button>
+  <div class="nx-tour-banner" id="nx-tour-banner"></div>
+
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

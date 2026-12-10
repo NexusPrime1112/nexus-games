@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1a0b2e"/>
+      <stop offset="48%" stop-color="#6d1b7b"/>
+      <stop offset="82%" stop-color="#ff2e93"/>
+      <stop offset="100%" stop-color="#ff9e44"/>
+    </linearGradient>
+    <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffe66d"/>
+      <stop offset="100%" stop-color="#ff2e93"/>
+    </linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2b0f4c"/>
+      <stop offset="100%" stop-color="#080b18"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="1280" height="500" fill="url(#sky)"/>
+  <circle cx="640" cy="340" r="135" fill="url(#sun)"/>
+  <rect x="490" y="345" width="300" height="10" fill="#6d1b7b" opacity="0.55"/>
+  <rect x="490" y="370" width="300" height="14" fill="#6d1b7b" opacity="0.65"/>
+  <rect x="490" y="400" width="300" height="18" fill="#6d1b7b" opacity="0.75"/>
+  <rect y="480" width="1280" height="240" fill="url(#water)"/>
+  <!-- Skyline -->
+  <g fill="#0c091d">
+    <rect x="80" y="370" width="60" height="115"/>
+    <rect x="160" y="320" width="80" height="165"/>
+    <rect x="260" y="350" width="55" height="135"/>
+    <rect x="920" y="340" width="70" height="145"/>
+    <rect x="1010" y="300" width="90" height="185"/>
+    <rect x="1120" y="360" width="75" height="125"/>
+  </g>
+  <!-- Neon grid -->
+  <g stroke="#00f5d4" stroke-width="2" opacity="0.38">
+    <line x1="0" y1="520" x2="1280" y2="520"/>
+    <line x1="0" y1="570" x2="1280" y2="570"/>
+    <line x1="0" y1="635" x2="1280" y2="635"/>
+    <line x1="640" y1="480" x2="140" y2="720"/>
+    <line x1="640" y1="480" x2="400" y2="720"/>
+    <line x1="640" y1="480" x2="880" y2="720"/>
+    <line x1="640" y1="480" x2="1140" y2="720"/>
+  </g>
+  <!-- Palm silhouettes -->
+  <path d="M180 510 Q195 400 220 310" stroke="#080614" stroke-width="14" fill="none"/>
+  <path d="M220 310 Q150 280 110 320 M220 310 Q170 250 130 270 M220 310 Q270 250 320 285 M220 310 Q285 285 315 335" stroke="#080614" stroke-width="9" stroke-linecap="round" fill="none"/>
+  <path d="M1080 510 Q1065 400 1040 295" stroke="#080614" stroke-width="14" fill="none"/>
+  <path d="M1040 295 Q975 265 935 305 M1040 295 Q990 235 950 255 M1040 295 Q1095 235 1140 270 M1040 295 Q1110 275 1135 320" stroke="#080614" stroke-width="9" stroke-linecap="round" fill="none"/>
+  <!-- Neon Horizon Glow -->
+  <line x1="0" y1="480" x2="1280" y2="480" stroke="#00f5d4" stroke-width="4" filter="url(#glow)"/>
+</svg>

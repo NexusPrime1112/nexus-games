@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>Nexus Games — Launcher</title>
+  <link rel="icon" type="image/jpeg" href="../assets/branding/nexus-logo.jpg">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../">
+        <img src="../assets/branding/nexus-logo.jpg" alt="Nexus Games">
+        <span class="brand-name">NEXUS GAMES</span>
+        <span class="beta-pill">LAUNCHER</span>
+      </a>
+      <div class="nav-actions">
+        <a class="btn-community" href="../">← Back to Hub</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="launcher-shell">
+    <a class="back-link" href="../">← Return to Nexus Games Catalogue</a>
+
+    <section class="launcher-panel">
+      <div class="launcher-banner">
+        <img id="l-banner" src="../assets/img/gta5.jpg" alt="Game Banner">
+        <div class="launcher-banner-overlay">
+          <span class="hero-tag" id="l-badge" style="margin-bottom:6px;">WEBGPU BUILD</span>
+          <h1 id="l-title" style="font-size:clamp(24px,4vw,36px);font-weight:800;">Grand Theft Auto V — V2</h1>
+        </div>
+      </div>
+
+      <div class="launcher-content">
+        <div>
+          <h3 style="font-size:16px;font-weight:800;margin-bottom:12px;">Select Playable Mode</h3>
+          <div class="mode-list" id="l-modes"></div>
+          <div style="margin-top:18px;">
+            <button type="button" class="play-btn" id="l-launch-btn">▶ LAUNCH SELECTED MODE</button>
+          </div>
+          <p id="l-launch-msg" style="margin-top:12px;font-size:13px;color:var(--accent-2);display:none;"></p>
+        </div>
+
+        <aside class="status-box">
+          <h3 style="font-size:15px;font-weight:800;">System &amp; Integration Check</h3>
+          <div class="status-row">
+            <span>Graphics API</span>
+            <span class="status-pill" id="sys-gpu">Checking...</span>
+          </div>
+          <div class="status-row">
+            <span>Controller (Xbox / PS)</span>
+            <span class="status-pill warn" id="sys-pad">No Gamepad</span>
+          </div>
+          <div class="status-row">
+            <span>Browser Storage</span>
+            <span class="status-pill" id="sys-storage">Ready</span>
+          </div>
+          <div class="status-row" style="border-bottom:0;padding-bottom:0;">
+            <span>Engine Module</span>
+            <span class="status-pill" id="sys-repo">Hub Ready</span>
+          </div>
+          <p style="font-size:12px;color:var(--muted);line-height:1.5;margin-top:4px;">
+            Nexus Games Launcher verifies browser WebGPU/WebGL support, persistent IndexedDB saves, and Xbox/PlayStation controller input before booting the selected engine repository.
+          </p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Nexus Games Web Gaming Portal · Launcher v1.0</span>
+  </footer>
+
+  <script>
+    (function () {
+      var games = {
+        "gta5-v2": {
+          title: "Grand Theft Auto V — Version 2",
+          badge: "WEBGPU · NEXT-GEN",
+          img: "../assets/img/gta5.jpg",
+          repo: "V2 Engine (Pending Link)",
+          modes: [
+            { name: "Story Mode", desc: "Full Los Santos & Blaine County campaign with separate persistent browser saves." },
+            { name: "Sandbox Mode", desc: "Free-roam sandbox with instant vehicle spawner, custom mods & portable save export." },
+            { name: "2-Player Multiplayer Beta", desc: "Experimental split/shared-session two-player beta mode." }
+          ]
+        },
+        "gta5-v1": {
+          title: "Grand Theft Auto V — Classic Version 1",
+          badge: "WEBGL · CLASSIC",
+          img: "../assets/img/gta5.jpg",
+          repo: "Classic V1 (Pending Link)",
+          modes: [
+            { name: "Standard WebGL Mode", desc: "Optimized for older laptops, Intel HD Graphics, and lower-spec devices." },
+            { name: "Sandbox Free-Roam", desc: "Lightweight free-roam mode with local browser saves." }
+          ]
+        },
+        "gta4": {
+          title: "Grand Theft Auto IV",
+          badge: "WEBGPU · LIBERTY CITY",
+          img: "../assets/img/gta4.svg",
+          repo: "GTA IV Web (Pending Link)",
+          modes: [
+            { name: "Story Mode", desc: "Play as Niko Bellic in Liberty City with WebGPU shaders." },
+            { name: "Free Mode", desc: "Explore Broker, Algonquin, and Alderney with instant browser saves." }
+          ]
+        },
+        "gtasa": {
+          title: "GTA: San Andreas",
+          badge: "NEW · PS2 WEB",
+          img: "../assets/img/gtasa.jpg",
+          repo: "San Andreas Web (Pending Link)",
+          modes: [
+            { name: "Story Mode", desc: "Return to Grove Street with instant sector streaming and controller support." },
+            { name: "Free Roam", desc: "Explore Los Santos, San Fierro, and Las Venturas." }
+          ]
+        },
+        "gtavc": {
+          title: "GTA: Vice City",
+          badge: "CLASSIC · 1980s NEON",
+          img: "../assets/img/gtavc.svg",
+          repo: "Vice City Web (Pending Link)",
+          modes: [
+            { name: "Story Mode", desc: "Neon 1980s Vice City with full radio, keyboard/mouse controls & browser saves." }
+          ]
+        },
+        "gta3": {
+          title: "Grand Theft Auto III",
+          badge: "CLASSIC · WEBASSEMBLY",
+          img: "../assets/img/gta3.svg",
+          repo: "GTA III WASM (Pending Link)",
+          modes: [
+            { name: "Story Mode", desc: "The 3D Liberty City classic running smoothly in WebAssembly with persistent saves." }
+          ]
+        }
+      };
+
+      var params = new URLSearchParams(window.location.search);
+      var key = params.get("game") || "gta5-v2";
+      var cfg = games[key] || games["gta5-v2"];
+
+      document.title = "Nexus Games — " + cfg.title;
+      document.getElementById("l-title").textContent = cfg.title;
+      document.getElementById("l-badge").textContent = cfg.badge;
+      document.getElementById("l-banner").src = cfg.img;
+      document.getElementById("sys-repo").textContent = cfg.repo;
+
+      var modesEl = document.getElementById("l-modes");
+      var selectedMode = cfg.modes[0].name;
+      cfg.modes.forEach(function (m, idx) {
+        var div = document.createElement("div");
+        div.className = "mode-card" + (idx === 0 ? " selected" : "");
+        div.innerHTML = "<h4>" + m.name + "</h4><p>" + m.desc + "</p>";
+        div.addEventListener("click", function () {
+          Array.prototype.forEach.call(modesEl.children, function (c) { c.classList.remove("selected"); });
+          div.classList.add("selected");
+          selectedMode = m.name;
+        });
+        modesEl.appendChild(div);
+      });
+
+      var gpuEl = document.getElementById("sys-gpu");
+      if (navigator.gpu) {
+        gpuEl.textContent = "WebGPU Ready";
+      } else {
+        gpuEl.textContent = "WebGL Fallback";
+        gpuEl.classList.add("warn");
+      }
+
+      var padEl = document.getElementById("sys-pad");
+      function updatePad() {
+        var pads = navigator.getGamepads ? navigator.getGamepads() : [];
+        var connected = Array.prototype.some.call(pads || [], function (p) { return !!p; });
+        if (connected) {
+          padEl.textContent = "Connected";
+          padEl.classList.remove("warn");
+        } else {
+          padEl.textContent = "No Gamepad";
+          padEl.classList.add("warn");
+        }
+      }
+      window.addEventListener("gamepadconnected", updatePad);
+      window.addEventListener("gamepaddisconnected", updatePad);
+      updatePad();
+
+      document.getElementById("l-launch-btn").addEventListener("click", function () {
+        var msg = document.getElementById("l-launch-msg");
+        msg.style.display = "block";
+        msg.textContent = "Selected \"" + selectedMode + "\" for " + cfg.title + ". Hub UI verified — ready to connect the game engine repository in the next step.";
+      });
+    })();
+  </script>
+</body>
+</html>
