@@ -17,6 +17,7 @@
         <span class="beta-pill">LAUNCHER</span>
       </a>
       <div class="nav-actions">
+        <a class="btn-community" href="https://nexusprime1112.github.io/nexus-controller/" target="_blank" rel="noopener noreferrer">🎮 Controller Setup</a>
         <a class="btn-community" href="../">← Back to Hub</a>
       </div>
     </div>
@@ -38,10 +39,11 @@
         <div>
           <h3 style="font-size:16px;font-weight:800;margin-bottom:12px;">Select Playable Mode</h3>
           <div class="mode-list" id="l-modes"></div>
-          <div style="margin-top:18px;">
-            <button type="button" class="play-btn" id="l-launch-btn">▶ LAUNCH SELECTED MODE</button>
+          <div style="margin-top:18px;display:flex;gap:12px;flex-wrap:wrap;">
+            <a class="play-btn" id="l-launch-btn" href="#" style="flex:1;min-width:200px;">▶ LAUNCH NOW</a>
+            <a class="btn-community" id="l-repo-btn" href="https://github.com/NexusPrime1112" target="_blank" rel="noopener noreferrer" style="padding:13px 18px;border-radius:12px;">View Repo ↗</a>
           </div>
-          <p id="l-launch-msg" style="margin-top:12px;font-size:13px;color:var(--accent-2);display:none;"></p>
+          <p id="l-launch-msg" style="margin-top:12px;font-size:13px;color:var(--muted);line-height:1.5;"></p>
         </div>
 
         <aside class="status-box">
@@ -55,16 +57,14 @@
             <span class="status-pill warn" id="sys-pad">No Gamepad</span>
           </div>
           <div class="status-row">
-            <span>Browser Storage</span>
-            <span class="status-pill" id="sys-storage">Ready</span>
+            <span>Controller Script</span>
+            <a href="https://nexusprime1112.github.io/nexus-controller/" target="_blank" rel="noopener noreferrer" class="status-pill" style="text-decoration:none;">Ready ↗</a>
           </div>
           <div class="status-row" style="border-bottom:0;padding-bottom:0;">
-            <span>Engine Module</span>
-            <span class="status-pill" id="sys-repo">Hub Ready</span>
+            <span>Connected Repo</span>
+            <span class="status-pill" id="sys-repo">Connected</span>
           </div>
-          <p style="font-size:12px;color:var(--muted);line-height:1.5;margin-top:4px;">
-            Nexus Games Launcher verifies browser WebGPU/WebGL support, persistent IndexedDB saves, and Xbox/PlayStation controller input before booting the selected engine repository.
-          </p>
+          <p id="sys-note" style="font-size:12px;color:var(--muted);line-height:1.5;margin-top:4px;"></p>
         </aside>
       </div>
     </section>
@@ -81,59 +81,80 @@
           title: "Grand Theft Auto V — Version 2",
           badge: "WEBGPU · NEXT-GEN",
           img: "../assets/img/gta5.jpg",
-          repo: "V2 Engine (Pending Link)",
+          repo: "nexus-gta5-v2",
+          repoUrl: "https://github.com/NexusPrime1112/nexus-gta5-v2",
+          liveUrl: "https://nexusprime1112.github.io/nexus-gta5-v2/",
+          btnText: "▶ OPEN GTA V V2 PORTAL",
+          note: "Hosted on GitHub Pages (nexus-gta5-v2). Includes browser WebGPU compatibility checks, local installer scripts, and Story/Sandbox launch links.",
           modes: [
-            { name: "Story Mode", desc: "Full Los Santos & Blaine County campaign with separate persistent browser saves." },
+            { name: "Story Mode (WebGPU)", desc: "Full Los Santos & Blaine County campaign with separate persistent browser saves." },
             { name: "Sandbox Mode", desc: "Free-roam sandbox with instant vehicle spawner, custom mods & portable save export." },
             { name: "2-Player Multiplayer Beta", desc: "Experimental split/shared-session two-player beta mode." }
           ]
         },
         "gta5-v1": {
           title: "Grand Theft Auto V — Classic Version 1",
-          badge: "WEBGL · CLASSIC",
+          badge: "LAUNCHER · RUST APP",
           img: "../assets/img/gta5.jpg",
-          repo: "Classic V1 (Pending Link)",
+          repo: "nexus-gta5-v1",
+          repoUrl: "https://github.com/NexusPrime1112/nexus-gta5-v1",
+          liveUrl: "https://github.com/NexusPrime1112/nexus-gta5-v1",
+          btnText: "▶ OPEN CLASSIC V1 REPO",
+          note: "Mirrored from Grand-V (Rust LauncherApp repository). Built via GitHub Actions rust-build workflow for desktop.",
           modes: [
-            { name: "Standard WebGL Mode", desc: "Optimized for older laptops, Intel HD Graphics, and lower-spec devices." },
-            { name: "Sandbox Free-Roam", desc: "Lightweight free-roam mode with local browser saves." }
+            { name: "Desktop LauncherApp", desc: "Rust-based Grand-V launcher application and release builds." }
           ]
         },
         "gta4": {
           title: "Grand Theft Auto IV",
-          badge: "WEBGPU · LIBERTY CITY",
+          badge: "WEBGPU · LIBERTYRECOMP",
           img: "../assets/img/gta4.svg",
-          repo: "GTA IV Web (Pending Link)",
+          repo: "nexus-gta4",
+          repoUrl: "https://github.com/NexusPrime1112/nexus-gta4",
+          liveUrl: "https://github.com/NexusPrime1112/nexus-gta4",
+          btnText: "▶ OPEN GTA IV REPO",
+          note: "Mirrored from LibertyRecomp (gta4-web). Requires CMake/Emscripten build and user-supplied Xbox 360 game disc assets.",
           modes: [
-            { name: "Story Mode", desc: "Play as Niko Bellic in Liberty City with WebGPU shaders." },
-            { name: "Free Mode", desc: "Explore Broker, Algonquin, and Alderney with instant browser saves." }
+            { name: "LibertyRecomp WebGPU Source", desc: "Play as Niko Bellic in Liberty City (bring your own disc + WASM build)." }
           ]
         },
         "gtasa": {
           title: "GTA: San Andreas",
-          badge: "NEW · PS2 WEB",
+          badge: "UPSTREAM CLOSED",
           img: "../assets/img/gtasa.jpg",
-          repo: "San Andreas Web (Pending Link)",
+          repo: "Unconfirmed",
+          repoUrl: "https://github.com/NexusPrime1112/nexus-games",
+          liveUrl: "",
+          btnText: "⏳ SOURCE UNAVAILABLE",
+          note: "The candidate repository (opensa) was closed upstream. No verified playable browser build is linked yet.",
           modes: [
-            { name: "Story Mode", desc: "Return to Grove Street with instant sector streaming and controller support." },
-            { name: "Free Roam", desc: "Explore Los Santos, San Fierro, and Las Venturas." }
+            { name: "Pending Verified Build", desc: "San Andreas browser port will be linked once a verified WebAssembly/WebGPU source is added." }
           ]
         },
         "gtavc": {
           title: "GTA: Vice City",
-          badge: "CLASSIC · 1980s NEON",
+          badge: "LIVE · WEBASSEMBLY",
           img: "../assets/img/gtavc.svg",
-          repo: "Vice City Web (Pending Link)",
+          repo: "nexus-gtavc",
+          repoUrl: "https://github.com/NexusPrime1112/nexus-gtavc",
+          liveUrl: "https://nexusprime1112.github.io/nexus-gtavc/",
+          btnText: "▶ PLAY VICE CITY NOW",
+          note: "Live WebAssembly build deployed on GitHub Pages (nexus-gtavc) with gamepad emulation and browser saves.",
           modes: [
-            { name: "Story Mode", desc: "Neon 1980s Vice City with full radio, keyboard/mouse controls & browser saves." }
+            { name: "Story Mode (WebAssembly)", desc: "Neon 1980s Vice City with full radio, keyboard/mouse controls & browser saves." }
           ]
         },
         "gta3": {
           title: "Grand Theft Auto III",
-          badge: "CLASSIC · WEBASSEMBLY",
+          badge: "LIVE · WEBASSEMBLY",
           img: "../assets/img/gta3.jpg",
-          repo: "GTA III WASM (Pending Link)",
+          repo: "nexus-gta3",
+          repoUrl: "https://github.com/NexusPrime1112/nexus-gta3",
+          liveUrl: "https://nexusprime1112.github.io/nexus-gta3/",
+          btnText: "▶ PLAY GTA III NOW",
+          note: "Live WebAssembly build deployed on GitHub Pages (nexus-gta3) with gamepad emulation and persistent browser saves.",
           modes: [
-            { name: "Story Mode", desc: "The 3D Liberty City classic running smoothly in WebAssembly with persistent saves." }
+            { name: "Story Mode (WebAssembly)", desc: "The 3D Liberty City classic running smoothly in WebAssembly with persistent saves." }
           ]
         }
       };
@@ -147,9 +168,20 @@
       document.getElementById("l-badge").textContent = cfg.badge;
       document.getElementById("l-banner").src = cfg.img;
       document.getElementById("sys-repo").textContent = cfg.repo;
+      document.getElementById("sys-note").textContent = cfg.note;
+      document.getElementById("l-repo-btn").href = cfg.repoUrl;
+
+      var launchBtn = document.getElementById("l-launch-btn");
+      launchBtn.textContent = cfg.btnText;
+      if (cfg.liveUrl) {
+        launchBtn.href = cfg.liveUrl;
+      } else {
+        launchBtn.classList.add("soon");
+        launchBtn.href = "#";
+        launchBtn.addEventListener("click", function (e) { e.preventDefault(); });
+      }
 
       var modesEl = document.getElementById("l-modes");
-      var selectedMode = cfg.modes[0].name;
       cfg.modes.forEach(function (m, idx) {
         var div = document.createElement("div");
         div.className = "mode-card" + (idx === 0 ? " selected" : "");
@@ -157,7 +189,6 @@
         div.addEventListener("click", function () {
           Array.prototype.forEach.call(modesEl.children, function (c) { c.classList.remove("selected"); });
           div.classList.add("selected");
-          selectedMode = m.name;
         });
         modesEl.appendChild(div);
       });
@@ -185,12 +216,6 @@
       window.addEventListener("gamepadconnected", updatePad);
       window.addEventListener("gamepaddisconnected", updatePad);
       updatePad();
-
-      document.getElementById("l-launch-btn").addEventListener("click", function () {
-        var msg = document.getElementById("l-launch-msg");
-        msg.style.display = "block";
-        msg.textContent = "Selected \"" + selectedMode + "\" for " + cfg.title + ". Hub UI verified — ready to connect the game engine repository in the next step.";
-      });
     })();
   </script>
 </body>
